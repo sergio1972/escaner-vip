@@ -294,7 +294,7 @@ if radar_activo or analizar_manual:
                 if tipo_senal:
                     nivel, contra = evaluar_nivel_senal(df, tipo_senal, fh, fl, techo, piso, tol)
                     nueva = {
-                        "hora": datetime.now().strftime("%H:%M:%S"),
+                        "hora": (pd.Timestamp.now(tz="America/Argentina/Buenos_Aires")).strftime("%H:%M:%S"),
                         "par": par, "tf": tf, "tipo": tipo_senal,
                         "precio": f"{precio_cerrado:.{dec}f}",
                         "nivel": nivel, "contra": contra,
